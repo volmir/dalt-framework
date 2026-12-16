@@ -1,8 +1,34 @@
 Dalt Framework
 ==============
 
-Dalt Framework - это простой, современный MVC PHP-фреймворк, предназначенный 
-для создания и разработки веб-сайтов. 
+Dalt is a PHP MVC framework with two example applications, a public website
+and an administration panel.
+
+**Historical status.** The available Git history runs from 29 December 2016
+to 21 September 2018. It shows no later maintenance. Current support and
+compatibility with modern PHP releases are unverified.
+
+### Architecture
+
+- The [frontend](frontend/public/index.php) and [backend](backend/public/index.php)
+  have separate document roots. Each entry point loads Composer's autoloader,
+  merges its application settings with the [shared configuration](common/config/main.php)
+  and starts the same framework core.
+- [Application](system/Core/Application.php) registers authentication in a
+  dependency injection container and uses the router to select a controller
+  in the application's namespace. The [controller](system/Core/Controller.php)
+  sets up the view path and calls the selected action with route parameters.
+  The application then sends the response headers and body.
+- Both applications share the [User model](common/Models/User.php).
+  Dalt's [base model](system/Core/Model.php) extends Eloquent.
+  [Composer](composer.json) defines PSR-4 autoloading and requires
+  `illuminate/database` 5.2.* and `psr/log` ~1.0.
+
+### Историческая документация
+
+Ниже сохранены примеры настройки и перечень технологий того времени.
+При выборе версии PHP учитывайте требования зависимостей. Например,
+для Illuminate Database в [composer.lock](composer.lock) указан минимум PHP 5.5.9.
 
 ### Установка
 
