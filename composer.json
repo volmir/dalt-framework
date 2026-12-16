@@ -1,6 +1,7 @@
 {
     "name": "volmir/dalt-framework",
     "description": "Dalt Framework",
+    "license": "MIT",
     "homepage": "https://github.com/volmir/dalt-framework",   
     "require": {
         "psr/log": "~1.0",

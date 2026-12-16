@@ -1,9 +1,8 @@
 <?php
 
-session_start();
-
-ini_set('display_errors', 1);
+ini_set('display_errors', getenv('DALT_DISPLAY_ERRORS') === '1' ? '1' : '0');
 error_reporting(E_ALL);
+session_start();
 
  
 $loader = require(__DIR__ . '/../../vendor/autoload.php');
